@@ -1,4 +1,4 @@
-The ]MarkMpn.Sql4Cds.Engine NuGet package](https://www.nuget.org/packages/MarkMpn.Sql4Cds.Engine) allows you to include SQL 4 CDS
+The [MarkMpn.Sql4Cds.Engine NuGet package](https://www.nuget.org/packages/MarkMpn.Sql4Cds.Engine) allows you to include SQL 4 CDS
 functionality in your own .NET applications. This is exposed using an ADO.NET provider which you can access using the
 `Sql4CdsConnection` class.
 
