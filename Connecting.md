@@ -1,4 +1,4 @@
-# Connecting to your D365 instance in XrmToolBox
+## Connecting to your D365 instance in XrmToolBox
 
 When you open the SQL 4 CDS tool in XrmToolBox, you'll automatically be prompted to connect to an instance
 using the standard XrmToolBox connection window.
@@ -18,3 +18,8 @@ using the connection name, e.g. if you have a connection named "UAT":
 ```sql
 SELECT name FROM UAT.dbo.account
 ```
+
+## Connecting to your D365 instance in SSMS
+
+Once the SQL 4 CDS plugin is installed in SSMS you can continue to
+[connect to your D365 instances in the same way as normal](https://docs.microsoft.com/en-us/power-apps/developer/data-platform/dataverse-sql-query#sql-server-management-studio-preview).

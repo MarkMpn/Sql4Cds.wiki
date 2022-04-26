@@ -1,70 +1,15 @@
-# SQL 4 CDS Features in XrmToolBox
-
-## Execute Queries
-
-The "Execute" button runs the current query. If there is any selected text in the query editor, only that portion
-of the query runs. Otherwise, all the text in the query editor will run.
-
-## Execution Plans
-
-You can obtain execution plans using the "Display Estimated Execution Plan" and "Include Actual Execution Plan"
-options. The execution plan will be shown in a new "SQL 4 CDS Execution Plan" pane. You can select nodes in the
-execution plan and see its details in the Properties pane.
-
-You can also double-click a "FetchXML Scan" node to open the corresponding FetchXML query in a new tab.
-
-## Convert to FetchXML
-
-Click the "Convert" > "FetchXML" button in the toolbar to convert the current SQL query to FetchXML. If the query requires more than
-one FetchXML query, multiple tabs will be opened. This is equivalent to opening the estimated execution plan and double-clicking
-on all the FetchXML Scan nodes.
-
-## Convert to SQL
-
-From the FetchXML Builder tool, open or build your FetchXML query, click "View" > "SQL Query" and then "Edit in SQL 4 CDS".
-
-## Convert to M
-
-Click the "Convert" > "M" button in the toolbar to convert the current SQL query to M format, ready to use in Power BI.
-
-## Switch Connections
-
-Use the drop-down menu in the toolbar to select a different connection to link the current query tab to. All connections that have
-already been added to the Object Explorer pane will be listed here, as well as the option to pick a new connection. All connections
-are managed by the standard XrmToolBox connection list.
-
-## Connection Status
-
-The yellow bar at the bottom of each query tab shows summary information about the connection:
-
-* Current status
-* Server name
-* Username
-* Organization name
-* Elapsed time
-* Row count
-
-Click on the username field to impersonate another user or revert to the original user. Alternatively, use the `EXECUTE AS`/`REVERT`
-query syntax.
-
-## Format Query
-
-Click the "Convert" button in the toolbar to apply standard formatting to the current query tab.
-
-## Browse Metadata
-
-The Object Explorer pane displays details of the tables that are available in each instance. These are split into two sections,
-"Entities" and "Metadata". Within each table you can browse the list of attributes (columns) and relationships. Double-click on
-any to add them to your query.
-
-## Manage TDS Endpoint
-
-For online instances, a "TDS Endpoint" item will be shown within the Object Explorer. Right-click on this for options to enable or
-disable the TDS Endpoint feature.
-
-## Settings
+## Settings in XrmToolBox
 
 Click the "Settings" button in the toolbar to access configuration options.
+
+## Settings in SSMS
+
+SQL 4 CDS settings can be configured in SSMS under the Tools > Options menu. A new "SQL 4 CDS" section is added
+to the list of available options on the left.
+
+## Settings List
+
+Not all settings are available in both XrmToolBox and SSMS.
 
 ### Quoted Identifiers
 
