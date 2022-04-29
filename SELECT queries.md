@@ -51,3 +51,73 @@ The `FROM` clause specifies where the data for the query comes from. This can be
 * `( VALUES { ( { value_expression } [ ,...n ] ) } [ ,...n ] ) [ AS ] { alias_name } ( { column_name } [ ,...n ] )` - uses a fixed set
   of values with the specified alias and column names.
 * `{ table_source } [ ,...n ]` - equivalent to the `CROSS JOIN` of all the specified data sources
+
+### Examples
+
+#### Single table
+
+```sql
+SELECT name
+FROM account
+```
+
+#### Aliased table
+
+```sql
+SELECT a.name
+FROM account AS a
+```
+
+#### Joined tables
+
+```sql
+SELECT a.name, c.fullname
+FROM account AS a
+	 INNER JOIN contact AS c
+	 ON a.accountid = c.parentcustomerid
+```
+
+#### Cross-instance joins
+
+```sql
+SELECT dev.name, uat.name
+FROM [Dev Instance].dbo.account AS dev
+	 INNER JOIN [UAT Instance].dbo.account AS uat
+	 ON dev.accountid = uat.accountid
+AND dev.name <> uat.name
+```
+
+#### Apply
+
+```sql
+SELECT a.name, latest_contact.fullname
+FROM account AS a
+	 OUTER APPLY (
+		  SELECT TOP 1 fullname
+		  FROM contact
+		  WHERE parentcustomerid = a.accountid
+		  ORDER BY createdon DESC
+	 ) AS latest_contact
+```
+
+#### Query derived table
+
+```sql
+SELECT a.name, u.fullname
+FROM account AS a
+	 INNER JOIN (
+		SELECT systemuserid, fullname
+		FROM systemuser
+		WHERE isdisabled = 0
+	 ) AS u
+	 ON a.ownerid = u.systemuserid
+```
+
+#### Inline table
+
+```sql
+SELECT a.industrycode, COALESCE(a.industrycodename, oldcodes.name)
+FROM account AS a
+	LEFT OUTER JOIN (VALUES (100, 'Old industry name')) AS oldcodes (code, name)
+	ON a.industrycode = oldcodes.code
+```
