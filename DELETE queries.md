@@ -19,8 +19,8 @@ your work.
 ### Simple record delete
 
 ```sql
-DELETE FROM account
-WHERE       accountid = 'D2F952E0-2458-4723-AA26-C42EA1BE5553'
+DELETE account
+WHERE  accountid = 'D2F952E0-2458-4723-AA26-C42EA1BE5553'
 ```
 
 The record with the given ID (if it exists) will be deleted.
@@ -28,9 +28,9 @@ The record with the given ID (if it exists) will be deleted.
 ### Bulk delete
 
 ```sql
-DELETE FROM account
-WHERE       industrycode = 1
-            AND statecode = 0
+DELETE account
+WHERE  industrycode = 1
+       AND statecode = 0
 ```
 
 All active records with the old industry code will be deleted.
@@ -38,12 +38,12 @@ All active records with the old industry code will be deleted.
 ### Delete with joins
 
 ```sql
-DELETE FROM account
-FROM        account
-            INNER JOIN
-            contact
-            ON account.accountid = contact.parentcustomerid
-WHERE       contact.fullname = 'Mark Carrington'
+DELETE account
+FROM   account
+       INNER JOIN
+       contact
+       ON account.accountid = contact.parentcustomerid
+WHERE  contact.fullname = 'Mark Carrington'
 ```
 
 All accounts that have a matching contact will be deleted. Even if an account has two matching contacts, each account record will
