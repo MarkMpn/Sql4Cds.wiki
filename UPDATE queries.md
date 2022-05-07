@@ -104,5 +104,5 @@ FROM   [UAT Instance].dbo.account AS uat
        ON uat.accountid = dev.accountid
 ```
 
-Using a [cross-instance query](Cross Instance Queries.md), this copies the names of accounts from a development instance to a
+Using a [cross-instance query](Cross%20Instance%20Queries.md), this copies the names of accounts from a development instance to a
 UAT instance ready for testing.
