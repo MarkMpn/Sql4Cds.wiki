@@ -44,7 +44,7 @@ The `FROM` clause specifies where the data for the query comes from. This can be
 * `{ table_source } [ LEFT OUTER | RIGHT OUTER | FULL OUTER | INNER ] JOIN { table_source } ON { join_condition }` - joins the results
   of two other data sources together using a condition.
 * `{ table_source } CROSS JOIN { table_source }` - joins the results of two other data sources as a full cross product.
-* `{ table_source } [ CROSS | OUTER ] APPLY { table_source } - evaluates a subquery from the second table source in context of each row
+* `{ table_source } [ CROSS | OUTER ] APPLY { table_source }` - evaluates a subquery from the second table source in context of each row
   from the first table source
 * `( { select_query } ) [ AS ] { alias_name }` - evaluates another `SELECT` query and exposes the results using the specified alias name
   for use in this query
