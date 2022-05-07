@@ -69,7 +69,7 @@ Both these queries are equivalent - they will increase the `turnover` value of e
 
 ### Updating multiple fields
 
-```
+```sql
 UPDATE account
 SET    industrycode = 2,
        description = 'Changed industry code'
