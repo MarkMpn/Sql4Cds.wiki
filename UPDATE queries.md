@@ -64,7 +64,21 @@ SET    turnover += 1000
 WHERE  name = 'Data8'
 ```
 
-Both these queries are equivalent - they will increase the `turnover` value of each matching record by 1000.
+Both these queries are equivalent - they will increase the `turnover` value of each matching record by 1000. Any supported
+[expression](Expressions.md) can be used for the right hand side of the `=` in the `SET` clause.
+
+### Updating multiple fields
+
+```
+UPDATE account
+SET    industrycode = 2,
+       description = 'Changed industry code'
+FROM   account
+WHERE  industrycode = 1
+```
+
+Modifies the industry code and sets the description on the affected records. Modifying both fields at the same time is more efficient
+and less error prone than trying to get the same effect in two separate queries.
 
 ### Exclude unchanged records
 
