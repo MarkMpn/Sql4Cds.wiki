@@ -6,4 +6,25 @@ users to interact with Microsoft Dataverse / Dynamics 365 databases using standa
 Note that it does not do any unsupported operations on the back-end SQL Server database. SQL 4 CDS does not touch, or even have access to,
 this database. All data access and changes are translated automatically to supported FetchXML and other appropriate requests.
 
-More detailed documentation to come soon...
+## General
+
+* [Features](Features)
+* [Installing](Installing)
+* [Connecting](Connecting)
+
+## Supported SQL Syntax
+
+* [SELECT](SELECT%20queries)
+* [INSERT](INSERT%20queries)
+* [UPDATE](UPDATE%20queries)
+* [DELETE](DELETE%20queries)
+* [EXECUTE AS/REVERT](Impersonation)
+* [DECLARE/SET](Variables)
+* [IF/WHILE/GOTO](Flow%20Control)
+* [Data Types](Data%20Types)
+* [Expressions](Expressions)
+* [Query Hints](Query%20Hints)
+
+## Developers
+
+* [ADO.NET Provider](ADO.NET%20Provider)
