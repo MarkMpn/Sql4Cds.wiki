@@ -1,4 +1,4 @@
-The supoprted syntax for SELECT queries is based on the [T-SQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql?view=sql-server-ver15)
+The supported syntax for SELECT queries is based on the [T-SQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql?view=sql-server-ver15)
 version. Rather than reproduce that documentation entirely, refer to the Microsoft documentation in the first instance.
 This documentation serves to give a summary of the supported syntax and highlight any differences from the Microsoft version.
 
