@@ -21,6 +21,7 @@ SELECT
 	[ WHERE { search_condition } ]
 	[ GROUP BY { group_by_expression } [ ,...n ] ]
 	[ HAVING { search_condition } ]
+	[ OPTION ( { query_hint } [ ,...n ] ) ]
 ```
 
 ## FROM clause
