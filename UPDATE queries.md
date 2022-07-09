@@ -5,7 +5,7 @@ The supported syntax is the same as [SQL Server](https://docs.microsoft.com/en-u
 with the exception that the `OUTPUT` clause is not supported.
 
 If you are updating multiple records in the same way it is much more efficient to do so in a single query rather than have multiple
-queries each updating a single record by ID - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism.md)
+queries each updating a single record by ID - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism)
 to update your records quicker.
 
 Even if a record already has the value that the UPDATE query is setting a field to, the update request will still be sent to the server
@@ -65,7 +65,7 @@ WHERE  name = 'Data8'
 ```
 
 Both these queries are equivalent - they will increase the `turnover` value of each matching record by 1000. Any supported
-[expression](Expressions.md) can be used for the right hand side of the `=` in the `SET` clause.
+[expression](Expressions) can be used for the right hand side of the `=` in the `SET` clause.
 
 ### Updating multiple fields
 
@@ -104,5 +104,5 @@ FROM   [UAT Instance].dbo.account AS uat
        ON uat.accountid = dev.accountid
 ```
 
-Using a [cross-instance query](Cross%20Instance%20Queries.md), this copies the names of accounts from a development instance to a
+Using a [cross-instance query](Cross%20Instance%20Queries), this copies the names of accounts from a development instance to a
 UAT instance ready for testing.

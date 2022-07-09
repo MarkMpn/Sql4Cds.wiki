@@ -18,7 +18,7 @@ INSERT
 ```
 
 If you are inserting multiple records it is much more efficient to do so in a single query rather than have multiple
-queries each inserting a single record - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism.md)
+queries each inserting a single record - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism)
 to insert your records quicker.
 
 ## Examples
@@ -68,5 +68,5 @@ SELECT name
 FROM   [DEV Instance].dbo.account
 ```
 
-Using a [cross-instance query](Cross%20Instance%20Queries.md), this copies the names of accounts from a development instance to a
+Using a [cross-instance query](Cross%20Instance%20Queries), this copies the names of accounts from a development instance to a
 UAT instance ready for testing.

@@ -5,7 +5,7 @@ The supported syntax is the same as [SQL Server](https://docs.microsoft.com/en-u
 with the exception that the `OUTPUT` clause is not supported.
 
 If you are deleting multiple records in the same way it is much more efficient to do so in a single query rather than have multiple
-queries each deleting a single record by ID - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism.md)
+queries each deleting a single record by ID - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism)
 to delete your records quicker.
 
 If the entire query to find the records to delete can be transformed to a single FetchXML query, SQL 4 CDS can optionally start
