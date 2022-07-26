@@ -61,13 +61,15 @@ of the required function.
 * [USER](https://docs.microsoft.com/en-us/sql/t-sql/functions/user-transact-sql?view=sql-server-ver16)
 * [USER_NAME](https://docs.microsoft.com/en-us/sql/t-sql/functions/user-name-transact-sql?view=sql-server-ver16)
 
+For the `USER_NAME` function, only the variant with no parameter value is supported. This returns the name of the current user.
+
 ## System Functions
 
 * [@@IDENTITY](https://docs.microsoft.com/en-us/sql/t-sql/functions/identity-transact-sql?view=sql-server-ver16)
 * [@@ROWCOUNT](https://docs.microsoft.com/en-us/sql/t-sql/functions/rowcount-transact-sql?view=sql-server-ver16)
 * [ISNULL](https://docs.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql?view=sql-server-ver16)
 
-For the `USER_NAME` function, only the variant with no parameter value is supported. This returns the name of the current user.
+The `@@IDENTITY` function returns an [`EntityReference`](Data%20Types#entityreference-type) type value instead of the normal `int` type.
 
 ## Predicates
 
