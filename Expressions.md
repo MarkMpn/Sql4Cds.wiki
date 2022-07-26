@@ -68,3 +68,11 @@ of the required function.
 * [ISNULL](https://docs.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql?view=sql-server-ver16)
 
 For the `USER_NAME` function, only the variant with no parameter value is supported. This returns the name of the current user.
+
+## Predicates
+
+* [CONTAINS](https://docs.microsoft.com/en-us/sql/t-sql/queries/contains-transact-sql?view=sql-server-ver16)
+
+For the `CONTAINS` function, only simple `CONTAINS(column, 'word1 OR word2 OR word3')` usages are allowed. Multiple columns or
+more complex search conditions are not supported. This pattern can be used on multi-select picklist ("Choices") fields to find
+records that have one of a set of values selected, and will be translated to the FetchXML `containvalues` operator where possible.
