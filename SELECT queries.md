@@ -42,6 +42,9 @@ The `FROM` clause specifies where the data for the query comes from. This can be
   * `globaloptionset`
   If an alias name is given, this table must be referred to using that name in any other expressions. Otherwise it can be referred
   to using the main table name.
+* `[ [ { instance_name }. ] dbo. ] { function_name } ( [ parameter [ ,...n ] ] )` - a call to a Dataverse message using Table Valued Function
+  syntax. If `instance_name` is not specified the message will be executed in the main instance SQL 4 CDS is connected to. Values for any
+  parameters for the function must be included within the parentheses.
 * `{ table_source } [ LEFT OUTER | RIGHT OUTER | FULL OUTER | INNER ] JOIN { table_source } ON { join_condition }` - joins the results
   of two other data sources together using a condition.
 * `{ table_source } CROSS JOIN { table_source }` - joins the results of two other data sources as a full cross product.
@@ -121,4 +124,30 @@ SELECT a.industrycode, COALESCE(a.industrycodename, oldcodes.name)
 FROM account AS a
 	LEFT OUTER JOIN (VALUES (100, 'Old industry name')) AS oldcodes (code, name)
 	ON a.industrycode = oldcodes.code
+```
+
+#### Table valued function
+
+```sql
+SELECT * FROM WhoAmI()
+```
+
+#### Table valued function with parameters
+
+```sql
+SELECT *
+FROM RetrieveRecordChangeHistory(CREATELOOKUP('account', '3cd7989a-7c51-4fb8-bb87-4f4f466a3e12'))
+```
+
+#### Using Outer Apply to execute function for multiple records
+
+```sql
+SELECT contact.contactid,
+       audit.createdon,
+       JSON_VALUE(audit.oldvalues, '$.firstname'),
+       JSON_VALUE(audit.newvalues, '$.firstname')
+FROM   contact CROSS APPLY (SELECT *
+                            FROM   RetrieveRecordChangeHistory(contact.contactid)) AS audit
+WHERE  contact.contactid = '3cd7989a-7c51-4fb8-bb87-4f4f466a3e12'
+       AND JSON_PATH_EXISTS(audit.newvalues, '$.firstname') = 1
 ```
