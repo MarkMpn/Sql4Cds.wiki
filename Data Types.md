@@ -13,10 +13,21 @@ The following data types are not supported in SQL 4 CDS:
 * `timestamp`
 * `image`
 * `sql_variant`
-* `xml`
 * `hierarchyid`
 * User defined types
 * Cursors
+
+## XML type
+
+SQL 4 CDS only supports the `xml` data type in a limited way. The following features are not supported:
+
+* [XML Schemas](https://learn.microsoft.com/en-us/sql/relational-databases/xml/compare-typed-xml-to-untyped-xml?view=sql-server-ver16).
+* [`DOCUMENT`](https://learn.microsoft.com/en-us/sql/t-sql/xml/xml-transact-sql?view=sql-server-ver16) format.
+* [`WITH XMLNAMESPACES`](https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces?view=sql-server-ver16).
+* [XML DML](https://learn.microsoft.com/en-us/sql/t-sql/xml/xml-data-modification-language-xml-dml?view=sql-server-ver16)
+* [`exist()` Method](https://learn.microsoft.com/en-us/sql/t-sql/xml/exist-method-xml-data-type?view=sql-server-ver16)
+* [`modify()` Method](https://learn.microsoft.com/en-us/sql/t-sql/xml/modify-method-xml-data-type?view=sql-server-ver16)
+* [`nodes()` Method](https://learn.microsoft.com/en-us/sql/t-sql/xml/nodes-method-xml-data-type?view=sql-server-ver16)
 
 ## EntityReference type
 
@@ -52,6 +63,16 @@ VALUES ('Mark', 'Carrington', '473EF7A5-35DD-4AD0-802F-48455C9BA05F', 'account')
 
 Because the ID represented by the string literal does not contain any indication of the type of record it references, the
 `parentcustomeridtype` column must also be included in the `INSERT` statement and be set to either `account` or `contact`.
+
+You can create an `EntityReference` value using the `CREATELOOKUP()` function, e.g.:
+
+```sql
+INSERT INTO contact (firstname, lastname, parentcustomerid)
+VALUES ('Mark', 'Carrington', CREATELOOKUP('account', '473EF7A5-35DD-4AD0-802F-48455C9BA05F'))
+```
+
+Because the `CREATELOOKUP()` function returns an `EntityReference` value and not just a GUID, the `parentcustomeridtype` column does
+not need to be populated directly.
 
 ### Conversions
 

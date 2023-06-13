@@ -7,8 +7,10 @@ an OAuth method. This is now required for all online instances but tends not to 
 
 When using parallelism, a number of worker threads are created and the list of requests are spread across them. The number of
 worker threads is controlled in the [Settings page](Settings). Each thread can also submit requests in batches to further
-improve performance - the size of each batch is also controlled on the Settings page. These settings default to 10 threads,
-each submitting requests in batches of up to 100 records.
+improve performance - the size of each batch is also controlled on the Settings page. These settings default to using the number
+of threads recommended by the server, with each thread submitting requests in batches of up to 100 records. On premise instances
+do not provide a recommended number of threads, so SQL 4 CDS will run with a single thread by default. You will need to configure
+the number of threads manually in the Settings page if you want to use parallelism on an on premise instance.
 
 As well as changing the values on the Settings page, you can also control the number of worker threads for an individual query
 using the [MaxDOP query hint](Query%20Hints)

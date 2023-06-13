@@ -3,7 +3,6 @@ SQL 4 CDS supports a wide range of expressions. Compared to
 SQL 4 CDS aims to support all the same expression types with the following exceptions:
 
 * Window functions
-* Collation conversion
 
 In addition, only a subset of the standard T-SQL functions are currently implemented in SQL 4 CDS. The supported functions are listed
 below. If other functions would be useful, please [create an issue](https://github.com/MarkMpn/Sql4Cds/issues/new/choose) with the details
@@ -16,6 +15,10 @@ of the required function.
 * [MAX](https://docs.microsoft.com/en-us/sql/t-sql/functions/max-transact-sql?view=sql-server-ver16)
 * [MIN](https://docs.microsoft.com/en-us/sql/t-sql/functions/min-transact-sql?view=sql-server-ver16)
 * [SUM](https://docs.microsoft.com/en-us/sql/t-sql/functions/sum-transact-sql?view=sql-server-ver16)
+
+## Collation Functions
+
+* [COLLATIONPROPERTY](https://learn.microsoft.com/en-us/sql/t-sql/functions/collation-functions-collationproperty-transact-sql?view=sql-server-ver16)
 
 ## Conversion Functions
 
@@ -57,14 +60,18 @@ of the required function.
 * [CHARINDEX](https://docs.microsoft.com/en-us/sql/t-sql/functions/charindex-transact-sql?view=sql-server-ver16)
 * [LEFT](https://docs.microsoft.com/en-us/sql/t-sql/functions/left-transact-sql?view=sql-server-ver16)
 * [LEN](https://docs.microsoft.com/en-us/sql/t-sql/functions/len-transact-sql?view=sql-server-ver16)
+* [LOWER](https://docs.microsoft.com/en-us/sql/t-sql/functions/lower-transact-sql?view=sql-server-ver16)
 * [LTRIM](https://docs.microsoft.com/en-us/sql/t-sql/functions/ltrim-transact-sql?view=sql-server-ver16)
 * [NCHAR](https://learn.microsoft.com/en-us/sql/t-sql/functions/nchar-transact-sql?view=sql-server-ver16)
+* [PATINDEX](https://docs.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql?view=sql-server-ver16)
 * [REPLACE](https://docs.microsoft.com/en-us/sql/t-sql/functions/replace-transact-sql?view=sql-server-ver16)
 * [RIGHT](https://docs.microsoft.com/en-us/sql/t-sql/functions/right-transact-sql?view=sql-server-ver16)
 * [RTRIM](https://docs.microsoft.com/en-us/sql/t-sql/functions/rtrim-transact-sql?view=sql-server-ver16)
+* [STUFF](https://learn.microsoft.com/en-us/sql/t-sql/functions/stuff-transact-sql?view=sql-server-ver16)
 * [SUBSTRING](https://docs.microsoft.com/en-us/sql/t-sql/functions/substring-transact-sql?view=sql-server-ver16)
 * [TRIM](https://docs.microsoft.com/en-us/sql/t-sql/functions/trim-transact-sql?view=sql-server-ver16)
 * [UNICODE](https://learn.microsoft.com/en-us/sql/t-sql/functions/unicode-transact-sql?view=sql-server-ver16)
+* [UPPER](https://docs.microsoft.com/en-us/sql/t-sql/functions/upper-transact-sql?view=sql-server-ver16)
 
 ## Security Functions
 
