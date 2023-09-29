@@ -18,7 +18,7 @@ this database. All data access and changes are translated automatically to suppo
 * [INSERT](INSERT%20queries)
 * [UPDATE](UPDATE%20queries)
 * [DELETE](DELETE%20queries)
-* [EXECUTE](EXECUTE%20queries)
+* [EXEC](EXEC%20queries)
 * [EXECUTE AS/REVERT](Impersonation)
 * [DECLARE/SET](Variables)
 * [IF/WHILE/GOTO](Flow%20Control)
