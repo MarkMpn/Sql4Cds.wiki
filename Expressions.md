@@ -28,6 +28,7 @@ of the required function.
 ## Data Type Functions
 
 * [DATALENGTH](https://learn.microsoft.com/en-us/sql/t-sql/functions/datalength-transact-sql?view=sql-server-ver16)
+* [SQL_VARIANT_PROPERTY](https://learn.microsoft.com/en-us/sql/t-sql/functions/sql-variant-property-transact-sql?view=sql-server-ver16)
 
 ## Date & Time Functions
 
@@ -52,6 +53,10 @@ of the required function.
 ## Logical Functions
 
 * [IIF](https://docs.microsoft.com/en-us/sql/t-sql/functions/logical-functions-iif-transact-sql?view=sql-server-ver16)
+
+## Metadata Functions
+
+* [SERVERPROPERTY](https://learn.microsoft.com/en-us/sql/t-sql/functions/serverproperty-transact-sql?view=sql-server-ver16)
 
 ## String Functions
 
