@@ -12,7 +12,6 @@ The following data types are not supported in SQL 4 CDS:
 * `varbinary`
 * `timestamp`
 * `image`
-* `sql_variant`
 * `hierarchyid`
 * User defined types
 * Cursors
