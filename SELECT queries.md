@@ -191,7 +191,7 @@ AS     (SELECT su.systemuserid,
         SELECT su.systemuserid,
                su.fullname + ' / ' + cte.path,
 			   bu.name
-        FROM   systemuser
+        FROM   systemuser AS su
 			   INNER JOIN
 			   businessunit AS bu
 			   ON su.businessunitid = bu.businessunitid
@@ -222,7 +222,7 @@ AS     (SELECT su.systemuserid,
         SELECT su.systemuserid,
                su.fullname,
 			   su.businessunitidname
-        FROM   systemuser
+        FROM   systemuser AS su
                INNER JOIN
                cte
                ON su.parentsystemuserid = cte.systemuserid)
@@ -248,7 +248,7 @@ AS     (SELECT su.systemuserid,
         SELECT su.systemuserid,
                su.fullname,
 			   su.businessunitidname
-        FROM   systemuser
+        FROM   systemuser AS su
                INNER JOIN
                cte
                ON su.parentsystemuserid = cte.systemuserid)
