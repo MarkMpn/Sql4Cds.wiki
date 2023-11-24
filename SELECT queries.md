@@ -3,6 +3,7 @@ version. Rather than reproduce that documentation entirely, refer to the Microso
 This documentation serves to give a summary of the supported syntax and highlight any differences from the Microsoft version.
 
 ```
+[ WITH { common_table_expression } [ ,...n ] ]
 SELECT
 	[ DISTINCT ]
 	[ TOP ( { expression } ) [ PERCENT ] [ WITH TIES ] ]
@@ -21,6 +22,8 @@ SELECT
 	[ WHERE { search_condition } ]
 	[ GROUP BY { group_by_expression } [ ,...n ] ]
 	[ HAVING { search_condition } ]
+	[ UNION [ ALL ] { select_statement } ]
+	[ ORDER BY { expression } [ ,...n ] ]
 	[ OPTION ( { query_hint } [ ,...n ] ) ]
 ```
 
@@ -151,3 +154,106 @@ FROM   contact CROSS APPLY (SELECT *
 WHERE  contact.contactid = '3cd7989a-7c51-4fb8-bb87-4f4f466a3e12'
        AND JSON_PATH_EXISTS(audit.newvalues, '$.firstname') = 1
 ```
+
+## Common Table Expressions
+
+[Common Table Expressions](https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-ver16) (CTEs)
+can be used to restructure queries to make them easier to read and maintain, and make it possible to query heirarchical
+data with recursion.
+
+SQL 4 CDS attempts to fully implement the features of CTEs, using the
+[heirarchical FetchXML filter operators](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/query-hierarchical-data)
+for greater efficiency where possible. It is easy to produce a poorly-performing query using a recursive CTE. To limit the
+performance impact, try to ensure that:
+
+* the heirarchical CTE does not contain any calculated columns
+* only reference a single table in the CTE
+* perform the recursion on a relationship that is flagged in the Dataverse metadata as the heirarchical relationship for that table
+* if possible, filter the anchor part of the CTE on a single primary key guid
+
+### Examples
+
+#### Poorly performing CTE
+
+The following example does not follow the above rules and leads to a complex execution plan that can cause it to run slowly:
+
+```sql
+WITH   cte (systemuserid, path, buname)
+AS     (SELECT su.systemuserid,
+               su.fullname,
+			   bu.name
+        FROM   systemuser AS su
+			   INNER JOIN
+			   businessunit AS bu
+			   ON su.businessunitid = bu.businessunitid
+        WHERE  su.fullname = 'Mark Carrington'
+        UNION ALL
+        SELECT su.systemuserid,
+               su.fullname + ' / ' + cte.path,
+			   bu.name
+        FROM   systemuser
+			   INNER JOIN
+			   businessunit AS bu
+			   ON su.businessunitid = bu.businessunitid
+               INNER JOIN
+               cte
+               ON su.parentsystemuserid = cte.systemuserid)
+SELECT *
+FROM   cte
+```
+
+as this includes a calculated column `path`, references two tables `systemuser` and `businessunit`, and filters the anchor part on the
+record name rather than the ID. It does however perform the recursion using the standard heirarchical relationship
+`systemuserid -< parentsystemuserid`
+
+#### Better performing CTE
+
+By removing the calculated column and the additional join to the `businessunit` table we can significantly improve the performance of
+this query:
+
+```sql
+WITH   cte (systemuserid, fullname, buname)
+AS     (SELECT su.systemuserid,
+               su.fullname,
+			   su.businessunitidname
+        FROM   systemuser AS su
+        WHERE  su.fullname = 'Mark Carrington'
+        UNION ALL
+        SELECT su.systemuserid,
+               su.fullname,
+			   su.businessunitidname
+        FROM   systemuser
+               INNER JOIN
+               cte
+               ON su.parentsystemuserid = cte.systemuserid)
+SELECT *
+FROM   cte
+```
+
+We lose the functionality of finding the full reporting chain for each user, so this may not be an appropriate change for all cases.
+Where that trade-off is acceptable however, these two changes allow SQL 4 CDS to produce a much better performing execution plan.
+
+#### Best performing CTE
+
+The final improvement we can make is to filter the anchor part on a single guid:
+
+```sql
+WITH   cte (systemuserid, fullname, buname)
+AS     (SELECT su.systemuserid,
+               su.fullname,
+			   su.businessunitidname
+        FROM   systemuser AS su
+        WHERE  su.systemuserid = 'fbba1533-eab2-4c37-9bae-1d246f5026e6'
+        UNION ALL
+        SELECT su.systemuserid,
+               su.fullname,
+			   su.businessunitidname
+        FROM   systemuser
+               INNER JOIN
+               cte
+               ON su.parentsystemuserid = cte.systemuserid)
+SELECT *
+FROM   cte
+```
+
+This allows SQL 4 CDS to translate the entire query to a single FetchXML query which can be executed efficiently by the server.

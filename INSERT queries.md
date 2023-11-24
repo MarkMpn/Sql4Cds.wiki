@@ -70,3 +70,18 @@ FROM   [DEV Instance].dbo.account
 
 Using a [cross-instance query](Cross%20Instance%20Queries), this copies the names of accounts from a development instance to a
 UAT instance ready for testing.
+
+### Ignoring duplicate key errors
+
+```sql
+INSERT INTO systemuserroles (systemuserid, roleid)
+SELECT @NewUser,
+       roleid
+FROM   systemuserroles
+WHERE  systemuserid = @OldUser
+OPTION (USE HINT('IGNORE_DUP_KEY'))
+```
+
+The server will normally produce an error if you try to insert a value that already exists, with unique constraints imposed on
+primary key and alternate key fields. Use the `IGNORE_DUP_KEY` query hint to ignore any such errors and continue inserting any
+other records in the same batch.
