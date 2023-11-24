@@ -5,26 +5,26 @@ This documentation serves to give a summary of the supported syntax and highligh
 ```
 [ WITH { common_table_expression } [ ,...n ] ]
 SELECT
-	[ DISTINCT ]
-	[ TOP ( { expression } ) [ PERCENT ] [ WITH TIES ] ]
-	{
-		*
-		| { table_name | table_alias }.*
-		| {
-			[ { table_name | table_alias }. ] column_name
-			| expression
-			[ [ AS ] column_alias ]
-		  }
-		| column_alias = expression
-		| @variable_name = expression
-	} [ ,...n ]
-	[ FROM { table_source } [ ,...n ] ]
-	[ WHERE { search_condition } ]
-	[ GROUP BY { group_by_expression } [ ,...n ] ]
-	[ HAVING { search_condition } ]
-	[ UNION [ ALL ] { select_statement } ]
-	[ ORDER BY { expression } [ ,...n ] ]
-	[ OPTION ( { query_hint } [ ,...n ] ) ]
+    [ DISTINCT ]
+    [ TOP ( { expression } ) [ PERCENT ] [ WITH TIES ] ]
+    {
+        *
+        | { table_name | table_alias }.*
+        | {
+            [ { table_name | table_alias }. ] column_name
+            | expression
+            [ [ AS ] column_alias ]
+          }
+        | column_alias = expression
+        | @variable_name = expression
+    } [ ,...n ]
+    [ FROM { table_source } [ ,...n ] ]
+    [ WHERE { search_condition } ]
+    [ GROUP BY { group_by_expression } [ ,...n ] ]
+    [ HAVING { search_condition } ]
+    [ UNION [ ALL ] { select_statement } ]
+    [ ORDER BY { expression } [ ,...n ] ]
+    [ OPTION ( { query_hint } [ ,...n ] ) ]
 ```
 
 ## FROM clause
@@ -80,8 +80,8 @@ FROM account AS a
 ```sql
 SELECT a.name, c.fullname
 FROM account AS a
-	 INNER JOIN contact AS c
-	 ON a.accountid = c.parentcustomerid
+     INNER JOIN contact AS c
+     ON a.accountid = c.parentcustomerid
 ```
 
 #### Cross-instance joins
@@ -89,8 +89,8 @@ FROM account AS a
 ```sql
 SELECT dev.name, uat.name
 FROM [Dev Instance].dbo.account AS dev
-	 INNER JOIN [UAT Instance].dbo.account AS uat
-	 ON dev.accountid = uat.accountid
+     INNER JOIN [UAT Instance].dbo.account AS uat
+     ON dev.accountid = uat.accountid
 AND dev.name <> uat.name
 ```
 
@@ -99,12 +99,12 @@ AND dev.name <> uat.name
 ```sql
 SELECT a.name, latest_contact.fullname
 FROM account AS a
-	 OUTER APPLY (
-		  SELECT TOP 1 fullname
-		  FROM contact
-		  WHERE parentcustomerid = a.accountid
-		  ORDER BY createdon DESC
-	 ) AS latest_contact
+     OUTER APPLY (
+          SELECT TOP 1 fullname
+          FROM contact
+          WHERE parentcustomerid = a.accountid
+          ORDER BY createdon DESC
+     ) AS latest_contact
 ```
 
 #### Query derived table
@@ -112,12 +112,12 @@ FROM account AS a
 ```sql
 SELECT a.name, u.fullname
 FROM account AS a
-	 INNER JOIN (
-		SELECT systemuserid, fullname
-		FROM systemuser
-		WHERE isdisabled = 0
-	 ) AS u
-	 ON a.ownerid = u.systemuserid
+     INNER JOIN (
+        SELECT systemuserid, fullname
+        FROM systemuser
+        WHERE isdisabled = 0
+     ) AS u
+     ON a.ownerid = u.systemuserid
 ```
 
 #### Inline table
@@ -125,8 +125,8 @@ FROM account AS a
 ```sql
 SELECT a.industrycode, COALESCE(a.industrycodename, oldcodes.name)
 FROM account AS a
-	LEFT OUTER JOIN (VALUES (100, 'Old industry name')) AS oldcodes (code, name)
-	ON a.industrycode = oldcodes.code
+    LEFT OUTER JOIN (VALUES (100, 'Old industry name')) AS oldcodes (code, name)
+    ON a.industrycode = oldcodes.code
 ```
 
 #### Table valued function
@@ -181,20 +181,20 @@ The following example does not follow the above rules and leads to a complex exe
 WITH   cte (systemuserid, path, buname)
 AS     (SELECT su.systemuserid,
                su.fullname,
-			   bu.name
+               bu.name
         FROM   systemuser AS su
-			   INNER JOIN
-			   businessunit AS bu
-			   ON su.businessunitid = bu.businessunitid
+               INNER JOIN
+               businessunit AS bu
+               ON su.businessunitid = bu.businessunitid
         WHERE  su.fullname = 'Mark Carrington'
         UNION ALL
         SELECT su.systemuserid,
                su.fullname + ' / ' + cte.path,
-			   bu.name
+               bu.name
         FROM   systemuser AS su
-			   INNER JOIN
-			   businessunit AS bu
-			   ON su.businessunitid = bu.businessunitid
+               INNER JOIN
+               businessunit AS bu
+               ON su.businessunitid = bu.businessunitid
                INNER JOIN
                cte
                ON su.parentsystemuserid = cte.systemuserid)
@@ -215,13 +215,13 @@ this query:
 WITH   cte (systemuserid, fullname, buname)
 AS     (SELECT su.systemuserid,
                su.fullname,
-			   su.businessunitidname
+               su.businessunitidname
         FROM   systemuser AS su
         WHERE  su.fullname = 'Mark Carrington'
         UNION ALL
         SELECT su.systemuserid,
                su.fullname,
-			   su.businessunitidname
+               su.businessunitidname
         FROM   systemuser AS su
                INNER JOIN
                cte
@@ -241,13 +241,13 @@ The final improvement we can make is to filter the anchor part on a single guid:
 WITH   cte (systemuserid, fullname, buname)
 AS     (SELECT su.systemuserid,
                su.fullname,
-			   su.businessunitidname
+               su.businessunitidname
         FROM   systemuser AS su
         WHERE  su.systemuserid = 'fbba1533-eab2-4c37-9bae-1d246f5026e6'
         UNION ALL
         SELECT su.systemuserid,
                su.fullname,
-			   su.businessunitidname
+               su.businessunitidname
         FROM   systemuser AS su
                INNER JOIN
                cte
