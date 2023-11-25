@@ -62,3 +62,25 @@ project with different build options.
 
 Run Visual Studio as Administrator and build either MarkMpn.Sql4Cds.SSMS.18 or MarkMpn.Sql4Cds.SSMS.19 as appropriate, then start SSMS.
 The plugin will be loaded automatically. Attach the Visual Studio debugger to the Ssms.exe process to start debugging.
+
+## Adding SQL features
+
+The same core engine is used across the XrmToolBox, Azure Data Studio and SSMS plugins. This code is in the MarkMpn.Sql4Cds.Engine solution.
+
+If you would like to contribute any features at this level, please ensure they are covered by tests in the MarkMpn.Sql4Cds.Engine.Tests
+project as well. All behaviour should be as close as possible to that of SQL Server. If a language feature is only partially implemented,
+the logic should check for any attempted use of the unsupported areas and throw an exception so the user is aware that the feature they are
+trying to use is not supported instead of silently ignoring them.
+
+Care generally needs to be taken around type conversions, which should use the features of the `SqlTypeConverter` class for consistency,
+and null value handling.
+
+Error messages should follow those used by SQL Server and should include a reference to the fragment of the query that caused it to allow
+for highlighting of the problem.
+
+Any new functions should be exposed via Intellisense using the `Autocomplete` classes in both the MarkMpn.Sql4Cds.XTB and
+MarkMpn.Sql4Cds.LanguageServer projects.
+
+If a new execution plan node or properties are introduced, thought needs to be given to the appearance of it in the execution plan view.
+This includes the associated text & icon for nodes, and display name and description for properties. Icons are handled differently in
+Azure Data Studio. Again, these should be as consistent as possible with SQL Server.
