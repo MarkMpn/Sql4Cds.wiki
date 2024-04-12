@@ -15,7 +15,7 @@ Once installed, open SQL 4 CDS from the Tools tab.
 If you have the TDS Endpoint enabled, you can connect to your instance using SQL Server Management Studio (SSMS).
 You can also install the SQL 4 CDS plugin to expand the range of SQL queries you can execute.
 
-You should already have the [latest version of SSMS installed](https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms).
+You should already have the [latest version of SSMS installed](https://learn.microsoft.com/sql/ssms/download-sql-server-management-studio-ssms?WT.mc_id=DX-MVP-5004203).
 
 On the [Releases](https://github.com/MarkMpn/Sql4Cds/releases) page, download and run the `MarkMpn.Sql4Cds.SSMS.Setup.msi`
 installer.

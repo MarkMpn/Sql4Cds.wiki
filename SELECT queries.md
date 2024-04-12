@@ -1,4 +1,4 @@
-The supported syntax for SELECT queries is based on the [T-SQL](https://docs.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql?view=sql-server-ver15)
+The supported syntax for SELECT queries is based on the [T-SQL](https://learn.microsoft.com/sql/t-sql/queries/select-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15)
 version. Rather than reproduce that documentation entirely, refer to the Microsoft documentation in the first instance.
 This documentation serves to give a summary of the supported syntax and highlight any differences from the Microsoft version.
 
@@ -157,12 +157,12 @@ WHERE  contact.contactid = '3cd7989a-7c51-4fb8-bb87-4f4f466a3e12'
 
 ## Common Table Expressions
 
-[Common Table Expressions](https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql?view=sql-server-ver16) (CTEs)
+[Common Table Expressions](https://learn.microsoft.com/sql/t-sql/queries/with-common-table-expression-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) (CTEs)
 can be used to restructure queries to make them easier to read and maintain, and make it possible to query heirarchical
 data with recursion.
 
 SQL 4 CDS attempts to fully implement the features of CTEs, using the
-[heirarchical FetchXML filter operators](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/query-hierarchical-data)
+[heirarchical FetchXML filter operators](https://learn.microsoft.com/power-apps/developer/data-platform/query-hierarchical-data?WT.mc_id=DX-MVP-5004203)
 for greater efficiency where possible. It is easy to produce a poorly-performing query using a recursive CTE. To limit the
 performance impact, try to ensure that:
 

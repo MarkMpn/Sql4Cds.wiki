@@ -68,7 +68,7 @@ disable the TDS Endpoint feature.
 
 The SQL 4 CDS plugin will automatically detect when you are running a query that is for a D365 instance and is not
 already supported by the TDS Endpoint. Queries for regular SQL Server instances, and queries that only use supported
-[Dataverse SQL](https://docs.microsoft.com/en-us/power-apps/developer/data-platform/how-dataverse-sql-differs-from-transact-sql?tabs=supported),
+[Dataverse SQL](https://learn.microsoft.com/power-apps/developer/data-platform/how-dataverse-sql-differs-from-transact-sql?WT.mc_id=DX-MVP-5004203&tabs=supported),
 will continue to run without any interference by SQL 4 CDS.
 
 When SQL 4 CDS detects an appropriate query that it can run, you will get the results in the grid and message panes

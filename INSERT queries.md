@@ -1,7 +1,7 @@
 SQL 4 CDS translates `INSERT` queries to a set of standard create requests that are processed by Dataverse / Dynamics 365.
 It **does not** perform any unsupported modifications directly to the underlying SQL database.
 
-The supported syntax is based on [SQL Server](https://docs.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql?view=sql-server-ver16).
+The supported syntax is based on [SQL Server](https://learn.microsoft.com/sql/t-sql/statements/insert-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16).
 
 ```
 INSERT

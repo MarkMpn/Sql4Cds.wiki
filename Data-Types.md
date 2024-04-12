@@ -1,8 +1,8 @@
 SQL 4 CDS attempts to implement the same
-[data types](https://docs.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql?view=sql-server-ver15),
-[precedence rules](https://docs.microsoft.com/en-us/sql/t-sql/data-types/data-type-precedence-transact-sql?view=sql-server-ver15),
-[conversions](https://docs.microsoft.com/en-us/sql/t-sql/data-types/data-type-conversion-database-engine?view=sql-server-ver15) and
-[precision, scale and length rules](https://docs.microsoft.com/en-us/sql/t-sql/data-types/precision-scale-and-length-transact-sql?view=sql-server-ver15)
+[data types](https://learn.microsoft.com/sql/t-sql/data-types/data-types-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15),
+[precedence rules](https://learn.microsoft.com/sql/t-sql/data-types/data-type-precedence-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15),
+[conversions](https://learn.microsoft.com/sql/t-sql/data-types/data-type-conversion-database-engine?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15) and
+[precision, scale and length rules](https://learn.microsoft.com/sql/t-sql/data-types/precision-scale-and-length-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15)
 as SQL Server, with the following exceptions:
 
 ## Unsupported data types
@@ -20,13 +20,13 @@ The following data types are not supported in SQL 4 CDS:
 
 SQL 4 CDS only supports the `xml` data type in a limited way. The following features are not supported:
 
-* [XML Schemas](https://learn.microsoft.com/en-us/sql/relational-databases/xml/compare-typed-xml-to-untyped-xml?view=sql-server-ver16).
-* [`DOCUMENT`](https://learn.microsoft.com/en-us/sql/t-sql/xml/xml-transact-sql?view=sql-server-ver16) format.
-* [`WITH XMLNAMESPACES`](https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces?view=sql-server-ver16).
-* [XML DML](https://learn.microsoft.com/en-us/sql/t-sql/xml/xml-data-modification-language-xml-dml?view=sql-server-ver16)
-* [`exist()` Method](https://learn.microsoft.com/en-us/sql/t-sql/xml/exist-method-xml-data-type?view=sql-server-ver16)
-* [`modify()` Method](https://learn.microsoft.com/en-us/sql/t-sql/xml/modify-method-xml-data-type?view=sql-server-ver16)
-* [`nodes()` Method](https://learn.microsoft.com/en-us/sql/t-sql/xml/nodes-method-xml-data-type?view=sql-server-ver16)
+* [XML Schemas](https://learn.microsoft.com/sql/relational-databases/xml/compare-typed-xml-to-untyped-xml?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16).
+* [`DOCUMENT`](https://learn.microsoft.com/sql/t-sql/xml/xml-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) format.
+* [`WITH XMLNAMESPACES`](https://learn.microsoft.com/sql/t-sql/xml/with-xmlnamespaces?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16).
+* [XML DML](https://learn.microsoft.com/sql/t-sql/xml/xml-data-modification-language-xml-dml?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [`exist()` Method](https://learn.microsoft.com/sql/t-sql/xml/exist-method-xml-data-type?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [`modify()` Method](https://learn.microsoft.com/sql/t-sql/xml/modify-method-xml-data-type?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [`nodes()` Method](https://learn.microsoft.com/sql/t-sql/xml/nodes-method-xml-data-type?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 
 ## EntityReference type
 

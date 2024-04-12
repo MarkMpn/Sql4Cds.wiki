@@ -22,4 +22,4 @@ SELECT name FROM UAT.dbo.account
 ## Connecting to your D365 instance in SSMS
 
 Once the SQL 4 CDS plugin is installed in SSMS you can continue to
-[connect to your D365 instances in the same way as normal](https://docs.microsoft.com/en-us/power-apps/developer/data-platform/dataverse-sql-query#sql-server-management-studio-preview).
+[connect to your D365 instances in the same way as normal](https://learn.microsoft.com/power-apps/developer/data-platform/dataverse-sql-query?WT.mc_id=DX-MVP-5004203#sql-server-management-studio-preview).

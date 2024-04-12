@@ -14,7 +14,7 @@ Not all settings are available in both XrmToolBox and SSMS.
 ### Quoted Identifiers
 
 Controls how double quotes are handled when parsing the SQL queries, equivalent to the
-[`SET QUOTED_IDENTIFIER`](https://docs.microsoft.com/en-gb/sql/t-sql/statements/set-quoted-identifier-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15)
+[`SET QUOTED_IDENTIFIER`](https://learn.microsoft.com/en-gb/sql/t-sql/statements/set-quoted-identifier-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15)
 command in T-SQL.
 
 ### Batch Size
@@ -39,7 +39,7 @@ Set to True if you want to skip executing any custom plugins when you run `INSER
 ### Use TDS Endpoint where possible
 
 Enable this option to run queries against the TDS Endpoint when it is enabled and the SQL query uses only supported
-[Dataverse SQL](https://docs.microsoft.com/en-us/power-apps/developer/data-platform/how-dataverse-sql-differs-from-transact-sql?tabs=supported).
+[Dataverse SQL](https://learn.microsoft.com/power-apps/developer/data-platform/how-dataverse-sql-differs-from-transact-sql?tabs=supported).
 
 ### Show FetchXML in Estimated Execution Plans
 

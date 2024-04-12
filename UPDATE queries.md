@@ -1,7 +1,7 @@
 SQL 4 CDS translates `UPDATE` queries to a set of standard update requests that are processed by Dataverse / Dynamics 365.
 It **does not** perform any unsupported modifications directly to the underlying SQL database.
 
-The supported syntax is the same as [SQL Server](https://docs.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql?view=sql-server-ver15)
+The supported syntax is the same as [SQL Server](https://learn.microsoft.com/sql/t-sql/queries/update-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver15)
 with the exception that the `OUTPUT` clause is not supported.
 
 If you are updating multiple records in the same way it is much more efficient to do so in a single query rather than have multiple

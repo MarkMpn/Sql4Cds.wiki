@@ -13,8 +13,8 @@ triangle will be shown next to it.
 
 ## Using SQL
 
-Use the [`EXECUTE AS`](https://docs.microsoft.com/en-us/sql/t-sql/statements/execute-as-transact-sql?view=sql-server-ver16)
-command to select a user to impersonate, and [`REVERT`](https://docs.microsoft.com/en-us/sql/t-sql/statements/revert-transact-sql?view=sql-server-ver16)
+Use the [`EXECUTE AS`](https://learn.microsoft.com/sql/t-sql/statements/execute-as-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+command to select a user to impersonate, and [`REVERT`](https://learn.microsoft.com/sql/t-sql/statements/revert-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 to switch back to the original user.
 
 With the `EXECUTE AS` command you can specify either a login or a user to impersonate. SQL 4 CDS uses these to find the user

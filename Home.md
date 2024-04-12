@@ -22,6 +22,7 @@ this database. All data access and changes are translated automatically to suppo
 * [EXECUTE AS/REVERT](Impersonation)
 * [DECLARE/SET](Variables)
 * [IF/WHILE/GOTO](Flow%20Control)
+* [TRY/CATCH/THROW &amp; RAISERROR](Error%20Handling)
 * [Data Types](Data%20Types)
 * [Expressions](Expressions)
 * [Query Hints](Query%20Hints)

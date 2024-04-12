@@ -1,6 +1,6 @@
 SQL 4 CDS translates `EXEC` queries to execute a built-in message or custom action or custom API using stored procedure syntax.
 
-The supported syntax is the same as [SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql?view=sql-server-ver16)
+The supported syntax is the same as [SQL Server](https://learn.microsoft.com/sql/t-sql/language-elements/execute-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 with the exception that the `OUTPUT` clause is not supported.
 
 Not all messages, custom actions or custom APIs are supported. To be able to be invoked as a stored procedure, all request fields for the message
