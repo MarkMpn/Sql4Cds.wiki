@@ -135,12 +135,18 @@ FROM account AS a
 SELECT * FROM WhoAmI()
 ```
 
+> [!NOTE] 
+> See [notes on table-valued functions](#table-valued-functions) below.
+
 #### Table valued function with parameters
 
 ```sql
 SELECT *
 FROM RetrieveRecordChangeHistory(CREATELOOKUP('account', '3cd7989a-7c51-4fb8-bb87-4f4f466a3e12'))
 ```
+
+> [!NOTE] 
+> See [notes on table-valued functions](#table-valued-functions) below.
 
 #### Using Outer Apply to execute function for multiple records
 
