@@ -94,6 +94,9 @@ FROM [Dev Instance].dbo.account AS dev
 AND dev.name <> uat.name
 ```
 
+> [!NOTE] 
+> See [notes on cross-instance queries](Cross-Instance-Queries).
+
 #### Apply
 
 ```sql
