@@ -35,6 +35,18 @@ SQL 4 CDS also introduces a custom data type, `EntityReference`.
 Lookup columns in D365 (including Customer and Owner columns) as well as primary ID columns use this type, which combines the unique
 identifier with the type name and source instance name information.
 
+### Select
+
+The lookup column can be selected directly. When using the TDS Endpoint this will produce a `uniqueidentifier` value, but when the query
+is executed using Fetch XML instead it will produce an `EntityReference` value which includes information about the type of the table that
+is being referenced and other useful information.
+
+Additional virtual attributes are also available. These have the same name as the lookup attribute but with additional suffixes added. These are:
+
+* `name` - the display name of the referenced record
+* `type` - the logical name of the referenced table (only for polymorphic lookups)
+* `pid` - the partition ID of the referenced record (only for lookups to elastic tables)
+
 ### Display
 
 When an `EntityReference` value is included in the results of a query it is shown as a link - double-click the link to open the
@@ -73,7 +85,22 @@ VALUES ('Mark', 'Carrington', CREATELOOKUP('account', '473EF7A5-35DD-4AD0-802F-4
 Because the `CREATELOOKUP()` function returns an `EntityReference` value and not just a GUID, the `parentcustomeridtype` column does
 not need to be populated directly.
 
+For references to elastic table records, the partition ID also needs to be included. Similarly to the logical name information for polymorphic
+lookups you can specify this as a separate column, or combine it with the ID into an `EntityReference` value using the `CREATEELASTICLOOKUP()` function:
+
+```sql
+INSERT INTO contact (firstname, lastname, new_elasticlookupid, new_elasticlookupidpid)
+VALUES ('Mark', 'Carrington', '473EF7A5-35DD-4AD0-802F-48455C9BA05F', 'Partition1');
+
+INSERT INTO contact (firstname, lastname, new_elasticlookupid)
+VALUES ('Mark', 'Carrington', CREATEELASTICLOOKUP('new_elastictable', '473EF7A5-35DD-4AD0-802F-48455C9BA05F', 'Partition1'));
+```
+
 ### Conversions
 
 `EntityReference` has a precedence below all the standard SQL types, and can be implicitly converted to the `uniqueidentifier` and
 string types.
+
+For lookup columns that only reference a single entity type, string and `uniqueidentifier` values can be implicitly converted to the
+required `EntityReference`. For polymorphic lookups, or lookups to elastic tables, the `CREATELOOKUP()` or `CREATEELASTICLOOKUP()` functions
+should be used to create the value explicitly, or the associated `type` and/or `pid` virtual columns should be set as well.
