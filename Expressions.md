@@ -41,6 +41,7 @@ of the required function.
 * [DATEADD](https://learn.microsoft.com/sql/t-sql/functions/dateadd-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [DATEDIFF](https://learn.microsoft.com/sql/t-sql/functions/datediff-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [DATEPART](https://learn.microsoft.com/sql/t-sql/functions/datepart-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [DATETRUNC](https://learn.microsoft.com/sql/t-sql/functions/datetrunc-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [DAY](https://learn.microsoft.com/sql/t-sql/functions/day-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [GETDATE](https://learn.microsoft.com/sql/t-sql/functions/getdate-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [GETUTCDATE](https://learn.microsoft.com/sql/t-sql/functions/getutcdate-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
@@ -109,6 +110,7 @@ For the `USER_NAME` function, only the variant with no parameter value is suppor
 * [ERROR_STATE](https://learn.microsoft.com/sql/t-sql/functions/error-state-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [FORMATMESSAGE](https://learn.microsoft.com/sql/t-sql/functions/formatmessage-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [ISNULL](https://learn.microsoft.com/sql/t-sql/functions/isnull-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [NEWID](https://learn.microsoft.com/sql/t-sql/functions/newid-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 
 The `@@IDENTITY` function returns an [`EntityReference`](Data%20Types#entityreference-type) type value instead of the normal `int` type.
 
