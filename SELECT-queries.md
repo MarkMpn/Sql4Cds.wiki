@@ -257,3 +257,14 @@ FROM   cte
 ```
 
 This allows SQL 4 CDS to translate the entire query to a single FetchXML query which can be executed efficiently by the server.
+
+### Table-valued functions
+
+Some Dataverse messages can be invoked as table-valued functions (TVF). To be able to be invoked as a TVF, all request fields
+for the message (represented as input parameters to the TVF) must be scalar values (except for a single PagingInfo parameter
+if the output is an entity collection), and there must be at least one response field. The response field(s) must be either:
+
+1. A single field of an entity-derived type, or
+1. A single field of an entity collection, or
+1. A single field of an array of a scalar type, or
+1. Any number of fields of a scalar type
