@@ -17,9 +17,23 @@ INSERT
 	[ OPTION ( { query_hint } [ ,...n ] ) ]
 ```
 
-If you are inserting multiple records it is much more efficient to do so in a single query rather than have multiple
-queries each inserting a single record - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism)
-to insert your records quicker.
+> [!NOTE]
+> If you are inserting multiple records it is much more efficient to do so in a single query rather than have multiple
+> queries each inserting a single record - this allows SQL 4 CDS to take advantage of the [parallelism featres](Parallelism)
+> to insert your records quicker.
+
+## Capturing the ID of new records
+
+Dataverse will assign each new record a guid identifier. This is available after executing the `INSERT` statement in the
+`@@IDENTITY` variable.
+
+Unlike in standard SQL Server behavior where this is a numeric variable, in SQL 4 CDS this variable stores an
+[`EntityReference`](Data%20Types#entityreference-type) type value which contains all the required information to reference the
+new record in lookup fields on other tables.
+
+You can use this variable directly in subsequent `INSERT` or `UPDATE` statements to create links to your new record. Remember
+though that this variable is overwritten by each `INSERT` statement, so if you need to use it multiple times you may need to store
+a copy of the value in your own local variable.
 
 ## Examples
 
@@ -85,3 +99,30 @@ OPTION (USE HINT('IGNORE_DUP_KEY'))
 The server will normally produce an error if you try to insert a value that already exists, with unique constraints imposed on
 primary key and alternate key fields. Use the `IGNORE_DUP_KEY` query hint to ignore any such errors and continue inserting any
 other records in the same batch.
+
+### Creating a new parent record with multiple child records
+
+```sql
+-- Create the parent record
+INSERT INTO account (name)
+VALUES ('Data8')
+
+-- Store the ID of the new record
+DECLARE @NewAccountId ENTITYREFERENCE = @@IDENTITY
+
+-- Create the first contact in the account
+INSERT INTO contact (firstname, parentcustomerid)
+VALUES ('Mark', @NewAccountId)
+
+-- Store the ID of the first contact
+DECLARE @PrimaryContactId ENTITYREFERENCE = @@IDENTITY
+
+-- Create a second contact
+INSERT INTO contact (firstname, parentcustomerid)
+VALUES ('Matt', @NewAccountId)
+
+-- Update the account to use the first contact as the primary contact
+UPDATE account
+SET    primarycontactid = @PrimaryContactId
+WHERE  accontid = @NewAccountId
+```
