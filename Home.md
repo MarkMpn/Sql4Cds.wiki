@@ -26,6 +26,9 @@ this database. All data access and changes are translated automatically to suppo
 * [Data Types](Data%20Types)
 * [Expressions](Expressions)
 * [Query Hints](Query%20Hints)
+* [Temporary Tables](Temporary-Tables)
+* [Cursors](Cursors)
+* [Window Functions](Window-Functions)
 
 ## Developers
 
