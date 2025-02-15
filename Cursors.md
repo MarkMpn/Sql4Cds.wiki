@@ -6,7 +6,7 @@ Once declared, the cursor must then be [`OPEN`ed](https://learn.microsoft.com/en
 
 Data can now be [`FETCH`ed](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/fetch-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) from the cursor. SQL 4 CDS implements all the available `FETCH` options, allowing you to navigate forwards and backwards through the data in the cursor.
 
-The [`@@FETCH_STATUS`] function can be used to identify whether data was successfully `FETCH`ed from the cursor - this is commonly used in a loop to process all the available data.
+The [`@@FETCH_STATUS`](https://learn.microsoft.com/en-us/sql/t-sql/functions/fetch-status-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) function can be used to identify whether data was successfully `FETCH`ed from the cursor - this is commonly used in a loop to process all the available data.
 
 Once you have finished using the cursor it should be [`CLOSE`d](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/close-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) and [`DEALLOCATE`d](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/deallocate-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) to release the resources used in SQL 4 CDS to store the data.
 
