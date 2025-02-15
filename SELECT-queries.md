@@ -48,6 +48,7 @@ The `FROM` clause specifies where the data for the query comes from. This can be
 * `[ [ { instance_name }. ] dbo. ] { function_name } ( [ parameter [ ,...n ] ] )` - a call to a Dataverse message using Table Valued Function
   syntax. If `instance_name` is not specified the message will be executed in the main instance SQL 4 CDS is connected to. Values for any
   parameters for the function must be included within the parentheses.
+* `{ #temp_table_name } [ [ AS ] { alias_name } ]` - a temporary table
 * `{ table_source } [ LEFT OUTER | RIGHT OUTER | FULL OUTER | INNER ] JOIN { table_source } ON { join_condition }` - joins the results
   of two other data sources together using a condition.
 * `{ table_source } CROSS JOIN { table_source }` - joins the results of two other data sources as a full cross product.
@@ -163,6 +164,17 @@ FROM   contact CROSS APPLY (SELECT *
 WHERE  contact.contactid = '3cd7989a-7c51-4fb8-bb87-4f4f466a3e12'
        AND JSON_PATH_EXISTS(audit.newvalues, '$.firstname') = 1
 ```
+
+#### Temporary table
+
+```sql
+SELECT id,
+       name
+FROM   #MyTempTable
+```
+
+> [!NOTE] 
+> See [notes on temporary tables](Temporary-Tables).
 
 ## Common Table Expressions
 
