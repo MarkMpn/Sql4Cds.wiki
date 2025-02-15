@@ -1,10 +1,7 @@
-SQL 4 CDS supports a wide range of expressions. Compared to
-[the T-SQL Expressions documentation](https://learn.microsoft.com/sql/t-sql/language-elements/expressions-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16),
-SQL 4 CDS aims to support all the same expression types with the following exceptions:
+SQL 4 CDS supports a wide range of expressions. It aims to support all the same expression types as shown in
+[the T-SQL Expressions documentation](https://learn.microsoft.com/sql/t-sql/language-elements/expressions-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16).
 
-* Window functions
-
-In addition, only a subset of the standard T-SQL functions are currently implemented in SQL 4 CDS. The supported functions are listed
+However, only a subset of the standard T-SQL functions are currently implemented in SQL 4 CDS. The supported functions are listed
 below. If other functions would be useful, please [create an issue](https://github.com/MarkMpn/Sql4Cds/issues/new/choose) with the details
 of the required function.
 
@@ -15,6 +12,8 @@ of the required function.
 * [MAX](https://learn.microsoft.com/sql/t-sql/functions/max-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [MIN](https://learn.microsoft.com/sql/t-sql/functions/min-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [SUM](https://learn.microsoft.com/sql/t-sql/functions/sum-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+
+When using the `OVER` clause, the `RANGE` and `UNBOUNDED FOLLOWING` options are not supported.
 
 ## Collation Functions
 
@@ -66,6 +65,14 @@ of the required function.
 ## Metadata Functions
 
 * [SERVERPROPERTY](https://learn.microsoft.com/sql/t-sql/functions/serverproperty-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+
+## Ranking Functions
+
+* [ROW_NUMBER](https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [RANK](https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [DENSE_RANK](https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+
+The `RANGE` and `UNBOUNDED FOLLOWING` options are not supported.
 
 ## String Functions
 
