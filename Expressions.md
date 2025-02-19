@@ -13,7 +13,8 @@ of the required function.
 * [MIN](https://learn.microsoft.com/sql/t-sql/functions/min-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [SUM](https://learn.microsoft.com/sql/t-sql/functions/sum-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 
-When using the `OVER` clause, the `RANGE` and `UNBOUNDED FOLLOWING` options are not supported.
+> [!NOTE]
+> When using the `OVER` clause, the `RANGE` and `UNBOUNDED FOLLOWING` options are not supported. See the [Window Functions](Window-Functions) page for more details
 
 ## Collation Functions
 
@@ -72,7 +73,8 @@ When using the `OVER` clause, the `RANGE` and `UNBOUNDED FOLLOWING` options are 
 * [RANK](https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [DENSE_RANK](https://learn.microsoft.com/en-us/sql/t-sql/functions/dense-rank-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 
-The `RANGE` and `UNBOUNDED FOLLOWING` options are not supported.
+> [!NOTE]
+> The `RANGE` and `UNBOUNDED FOLLOWING` options are not supported. See the [Window Functions](Window-Functions) page for more details
 
 ## String Functions
 
