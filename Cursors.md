@@ -10,6 +10,68 @@ The [`@@FETCH_STATUS`](https://learn.microsoft.com/en-us/sql/t-sql/functions/fet
 
 Once you have finished using the cursor it should be [`CLOSE`d](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/close-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) and [`DEALLOCATE`d](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/deallocate-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) to release the resources used in SQL 4 CDS to store the data.
 
+## DECLARE
+
+The following [`DECLARE`](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) syntax is supported:
+
+ISO syntax:
+
+```
+DECLARE cursor_name [ INSENSITIVE ] CURSOR
+    FOR select_statement
+    [ FOR READ_ONLY ]
+```
+
+Transact-SQL extended syntax:
+
+```
+DECLARE cursor_name CURSOR [ LOCAL | GLOBAL ]
+    [ FORWARD_ONLY | SCROLL ]
+    [ STATIC ]
+    [ READ_ONLY ]
+    FOR select_statement
+```
+
+## OPEN
+
+The following [`OPEN`](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/open-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) syntax is supported:
+
+```
+OPEN [ GLOBAL ] cursor_name
+```
+
+## FETCH
+
+The following [`FETCH`](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/fetch-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) syntax is supported:
+
+```
+FETCH
+    [ [ NEXT | PRIOR | FIRST | LAST
+        | ABSOLUTE { n | @nvar }
+        | RELATIVE { n | @nvar }
+      ]
+      FROM
+    ]
+[ GLOBAL ] cursor_name
+[ INTO @variable_name [ ,...n ] ]
+```
+
+## CLOSE
+
+The following [`CLOSE`](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/close-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) syntax is supported:
+
+```
+CLOSE [ GLOBAL ] cursor_name
+```
+
+## DEALLOCATE
+
+The following [`DEALLOCATE`](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/deallocate-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16) syntax is supported:
+
+```
+DEALLOCATE [ GLOBAL ] cursor_name
+```
+
 ## Examples
 
 ```sql
