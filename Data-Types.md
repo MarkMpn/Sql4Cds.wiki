@@ -104,3 +104,7 @@ string types.
 For lookup columns that only reference a single entity type, string and `uniqueidentifier` values can be implicitly converted to the
 required `EntityReference`. For polymorphic lookups, or lookups to elastic tables, the `CREATELOOKUP()` or `CREATEELASTICLOOKUP()` functions
 should be used to create the value explicitly, or the associated `type` and/or `pid` virtual columns should be set as well.
+
+## Multi-select picklist ("Choices") fields
+
+Multi-select picklist fields, known as "Choices" and represented in the SDK by the `OptionSetValueCollection` type, is handled throughout SQL 4 CDS as a string (`nvarchar(max)`) column. The column will hold a comma-separated list of integer values listing the selected values, e.g. '1,2,3,4'.
