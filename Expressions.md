@@ -63,6 +63,14 @@ of the required function.
 
 * [IIF](https://learn.microsoft.com/sql/t-sql/functions/logical-functions-iif-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 
+## Mathematical Functions
+
+* [ABS](https://learn.microsoft.com/en-us/sql/t-sql/functions/abs-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
+* [CEILING](https://learn.microsoft.com/en-us/sql/t-sql/functions/ceiling-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
+* [FLOOR](https://learn.microsoft.com/en-us/sql/t-sql/functions/floor-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
+* [ROUND](https://learn.microsoft.com/en-us/sql/t-sql/functions/round-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
+* [SIGN](https://learn.microsoft.com/en-us/sql/t-sql/functions/sign-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
+
 ## Metadata Functions
 
 * [SERVERPROPERTY](https://learn.microsoft.com/sql/t-sql/functions/serverproperty-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
@@ -90,6 +98,7 @@ of the required function.
 * [REPLACE](https://learn.microsoft.com/sql/t-sql/functions/replace-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [RIGHT](https://learn.microsoft.com/sql/t-sql/functions/right-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [RTRIM](https://learn.microsoft.com/sql/t-sql/functions/rtrim-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [STRING_AGG](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver17)
 * [STUFF](https://learn.microsoft.com/sql/t-sql/functions/stuff-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [SUBSTRING](https://learn.microsoft.com/sql/t-sql/functions/substring-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [TRIM](https://learn.microsoft.com/sql/t-sql/functions/trim-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
