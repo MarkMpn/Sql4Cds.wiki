@@ -57,11 +57,16 @@ of the required function.
 * [JSON_PATH_EXISTS](https://learn.microsoft.com/sql/t-sql/functions/json-path-exists-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [JSON_QUERY](https://learn.microsoft.com/sql/t-sql/functions/json-query-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 * [JSON_VALUE](https://learn.microsoft.com/sql/t-sql/functions/json-value-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
-* [OPENJSON](https://learn.microsoft.com/sql/t-sql/functions/openjson-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
 
 ## Logical Functions
 
 * [IIF](https://learn.microsoft.com/sql/t-sql/functions/logical-functions-iif-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+
+## Relational Operators
+
+* [OPENJSON](https://learn.microsoft.com/sql/t-sql/functions/openjson-transact-sql?WT.mc_id=DX-MVP-5004203&view=sql-server-ver16)
+* [OPENROWSET(BULK)](https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-bulk-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
+* [STRING_SPLIT](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql?view=sql-server-ver17&WT.mc_id=DX-MVP-5004203)
 
 ## Mathematical Functions
 
