@@ -212,6 +212,7 @@ Most `UPDATE` and `DELETE` operations require querying the table to be updated f
 UPDATE account
 SET    name = 'Updated'
 WHERE  accountid = '70C8943D-5E8F-4092-B4D5-A01DF1E031F3'
+```
 
 ### MINIMAL_UPDATES
 
